@@ -1,0 +1,162 @@
+@font-face{font-family:Poppins;src:url(light.ttf);font-weight:300}
+@font-face{font-family:Poppins;src:url(regular.ttf);font-weight:400}
+@font-face{font-family:Poppins;src:url(medium.ttf);font-weight:500}
+*{box-sizing:border-box}
+:root{--green:#1ed760}
+body{margin:0;background:#fff;color:#111914;font:300 15px/1.45 Poppins,sans-serif}
+main{--gap:clamp(16px,2vw,36px);display:grid;grid-template-columns:54% 46%;min-height:100svh}
+form,section{min-width:0}
+form{margin:var(--gap);border:2px solid var(--green);border-radius:32px;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vh,48px) clamp(22px,3vw,62px)}
+header{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:500;letter-spacing:-1px;margin-bottom:26px}
+h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.035em}
+h1,form h2{font-size:24px;margin-bottom:14px}
+form h2{margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.audio{grid-template-columns:repeat(3,minmax(0,1fr))}
+label{font-size:clamp(12px,1.28vw,14px);color:#27382e}
+input,button{font:300 16px Poppins,sans-serif;background:rgba(244,249,246,.46);color:#111914;border:1px solid #d4dcd7;border-radius:10px;padding:0 13px;height:44px;width:100%;display:block;margin-top:6px}
+input:focus,button:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+input:hover{border-color:#879c90}
+input[type=number]{appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+.check{display:flex;gap:10px;align-items:center;margin-top:16px;width:fit-content;cursor:pointer}
+.check input{margin:0;width:18px;height:18px;accent-color:var(--green);color-scheme:light}
+button{background:var(--green);border:none;color:#031509;font-weight:500;font-size:17px;margin-top:28px;height:52px;cursor:pointer;border-radius:30px}
+button:hover{background:#39ed79}
+button:disabled{opacity:.6}
+[role=alert]:not(:empty){margin-top:10px;color:#a52626}
+.genre{position:relative}
+.genre:after{content:"";position:absolute;bottom:20px;right:20px;width:8px;height:8px;border:solid #314638;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.genre:has([aria-expanded=true]):after{transform:rotate(225deg);bottom:15px}
+#genre{padding-right:42px;cursor:pointer}
+#genres{position:absolute;top:calc(100% + 6px);width:100%;z-index:2;background:white;border:1px solid #d4dcd7;border-radius:14px;max-height:230px;overflow:auto;padding:6px;box-shadow:0 14px 32px #122c191f;scrollbar-width:thin;scrollbar-color:#9eb7a8 transparent}
+[role=option]{padding:9px;border-radius:8px;cursor:pointer;font-size:14px}
+[role=option]:hover{background:#f0f5f2}
+[role=option][aria-selected=true]{background:#1ed76022;color:#07672c}
+[aria-selected=true]:after{content:"✓";float:right}
+section{
+  color:white;position:relative;isolation:isolate;overflow:hidden;
+  margin:var(--gap);margin-left:0;
+  padding:clamp(34px,5vw,88px) 10% 6%;border-radius:32px 0 32px 32px;
+  display:flex;flex-direction:column;
+  mask:radial-gradient(circle at 0 100%,black 24px,transparent 25px) right 60px top / 25px 25px,
+       radial-gradient(circle at 0 100%,black 24px,transparent 25px) right top 60px / 25px 25px,
+       radial-gradient(circle at 100% 0,transparent 24px,black 25px) right 35px top 35px / 25px 25px,
+       linear-gradient(black,black) left top / calc(100% - 85px) 100%,
+       linear-gradient(black,black) left top 25px / calc(100% - 60px) 100%,
+       linear-gradient(black,black) left top 60px / calc(100% - 25px) 100%,
+       linear-gradient(black,black) left top 85px / 100% 100%;
+  mask-repeat:no-repeat;
+}
+section:before{
+  content:"";position:absolute;inset:-10px;z-index:-2;
+  background:#1db954 url(concert.jpg) center 62%/cover;
+  background-blend-mode:luminosity;filter:blur(4px);
+}
+section:after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:url(noise.svg),linear-gradient(150deg,#02160deb,#062f2070 60%,#001209b3);
+}
+section>h2{font-size:clamp(34px,3.8vw,58px);line-height:1.12}
+.score{display:flex;align-items:center;gap:6%;font-size:clamp(24px,3vw,40px);margin:24px 0}
+output{font-size:clamp(96px,11vw,145px);line-height:1.08;font-weight:400;letter-spacing:-.055em}
+.track{border-top:1px solid #ffffff54;padding:21px 0 30px}
+h3{font-size:clamp(26px,2.55vw,34px);line-height:1.22;overflow-wrap:anywhere}
+#meta{display:flex;align-items:center;gap:16px;margin-top:13px;font-size:15px;font-weight:400}
+#category{border-radius:30px;background:var(--green);color:#06150a;padding:5px 16px;font-size:14px}
+#length{display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+#length:before{content:"";width:14px;height:14px;border:1.5px solid;border-radius:50%;background:linear-gradient(currentColor,currentColor) 50% 30%/1px 5px no-repeat,linear-gradient(35deg,transparent 40%,currentColor 41% 58%,transparent 59%) 70% 66%/5px 4px no-repeat}
+.track:has(h3:empty){visibility:hidden}
+aside{background:#ffffff24;backdrop-filter:blur(22px);border:1px solid #ffffff50;color:white;border-radius:22px;margin:auto -5% 0;padding:7%;font-size:15px;line-height:1.5}
+aside h2{font-size:clamp(19px,2.1vw,27px);margin-bottom:10px}
+@media(max-width:800px){
+
+ main{display:block;max-width:620px;margin:auto}
+ section{min-height:540px;margin:0 16px 16px;padding:28px 22px 16px} aside{font-size:14px} section>h2{font-size:clamp(24px,7vw,36px)}
+ .grid{gap:14px 12px}
+ label{font-size:13px}
+ input{padding:0 9px}
+}
+@media(max-width:525px){
+ .audio{grid-template-columns:repeat(2,minmax(0,1fr))}
+ form{padding:22px 16px}
+ #genres{width:180px}
+}
+/* The concert backdrop shows only in the two horizontal margins. */
+body {
+  min-height: 100svh;
+  padding-block: clamp(24px, 4.75svh, 72px);
+  position: relative;
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -16px;
+  z-index: -1;
+  background: url(noise.svg), linear-gradient(#031a0c55,#031a0c55), #1db954 url(concert.jpg) center 63% / cover;
+  background-blend-mode: normal, normal, luminosity;
+  filter: blur(9px);
+}
+body {padding-inline:clamp(14px,2.5vw,72px)}
+main {min-height:max(90.5svh, calc(100svh - 144px))}
+form, section {margin:0}
+form {
+  background:
+    radial-gradient(circle at 4% 6%, #1ed76030, transparent 36%),
+    radial-gradient(circle at 97% 92%, #1ed76029, transparent 38%),
+    white;
+  border:2px solid var(--green);
+  border-right:0;
+  border-radius:32px 0 0 32px;
+}
+section {border-radius:0 0 32px 0}
+/* Match the three radius-25 bends of the photo mask. */
+.frame {
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  border:2px solid white;
+  border-left:0;
+  clip-path:polygon(0 0,calc(100% - 85px) 0,calc(100% - 85px) 85px,100% 85px,100% 100%,0 100%);
+}
+.corner {position:absolute;top:0;right:0;pointer-events:none}
+@media (max-width:800px) {
+  body {padding-inline:14px}
+  main {max-width:none}
+  form {border-radius:22px 22px 0 0;border-right:2px solid var(--green);border-bottom:0}
+  section {border-radius:0 0 22px 22px;mask:none}
+  .corner {display:none}
+  .frame {clip-path:none;border-left:2px solid white;border-top:0}
+}
+
+/* Keep the decorative logo inside the form panel. */
+form {position:relative;isolation:isolate}
+form::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:url(spotify.png) center / contain no-repeat;
+  width:54%;
+  aspect-ratio:1;
+  top:22%;
+  left:98%;
+  transform:translate(-50%,-50%) rotate(-55deg);
+  filter:blur(clamp(10px,1.45vw,30px));
+  opacity:.94;
+}
+form {overflow:clip}
+@media(max-width:1100px) {
+  form::before {width:52%;top:18%;left:101%}
+}
+@media(max-width:525px) {
+  form::before {top:9%;left:105%;width:48%}
+}
+input:not([type=checkbox]) {
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  box-shadow:inset 0 1px 0 #ffffff80;
+}
