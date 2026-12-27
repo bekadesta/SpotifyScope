@@ -5,24 +5,25 @@
 <title>SpotifyScope · Song popularity</title>
 <link rel="stylesheet" href="style.css">
 <main>
-<form>
+<form autocomplete="off">
   <header><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1ed760"/><path d="M7 16v3m5-8v13m5-18v22m5-16v10m5-7v4" stroke="#08120b" stroke-linecap="round" stroke-width="2.6"/></svg>SpotifyScope</header>
   <h1>Song details</h1>
   <div class="grid">
-    <label>Song title<input name="track_name" required maxlength="500" pattern=".*\S.*" value="Midnight Drive"></label>
-    <label>Album<input name="album_name" required maxlength="500" pattern=".*\S.*" value="After Hours"></label>
+    <label>Song title<input name="track_name" placeholder="Enter song title" required maxlength="500" pattern=".*\S.*"></label>
+    <label>Album<input name="album_name" placeholder="Enter album name" required maxlength="500" pattern=".*\S.*"></label>
     <div class="genre">
       <label for="genre">Genre</label>
       <input id="genre" name="track_genre" required role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="genres" autocomplete="off" placeholder="Search genres">
       <div role="listbox" id="genres" aria-label="Genres" hidden></div>
     </div>
-    <label>Duration<input name="duration" pattern="[0-9]{1,3}:[0-5][0-9]" title="Minutes and seconds, e.g. 3:24" required value="3:24"></label>
+    <label>Duration<input name="duration" pattern="[0-9]{1,3}:[0-5][0-9]" title="Minutes and seconds, e.g. 3:24" required placeholder="00:00"></label>
   </div>
   <label class="check"><input type="checkbox" name="explicit" value="1"> Explicit lyrics</label>
   <h2>Audio features</h2>
   <div class="grid audio"></div>
   <button disabled>Estimate popularity</button>
   <div role="alert"></div>
+  <p class="model-note">The model estimates song popularity from <span>0</span> to <span>100</span>.</p>
 </form>
 <section aria-live="polite">
   <h2>Estimated<br>popularity</h2>

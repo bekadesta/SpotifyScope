@@ -3,17 +3,41 @@ const form = find('form');
 const button = find('button');
 const alertBox = find('[role=alert]');
 const audio = [
-  ['Danceability', 0.78], ['Energy', 0.72], ['Acousticness', 0.18],
-  ['Instrumentalness', 0.02], ['Speechiness', 0.06], ['Liveness', 0.14],
-  ['Valence', 0.65], ['Tempo (BPM)', 118, 0, 500], ['Loudness (dB)', -6, -100, 20]
+  ['Danceability'], ['Energy'], ['Acousticness'],
+  ['Instrumentalness'], ['Speechiness'], ['Liveness'],
+  ['Valence'], ['Tempo (BPM)', 0, 500], ['Loudness (dB)', -100, 20]
 ];
-for (const [label, value, min = 0, max = 1] of audio) {
-  const field = document.createElement('label');
-  field.textContent = label;
+for (const [label, min = 0, max = 1] of audio) {
+  const value = '0.50';
+  const name = label.split(' ')[0].toLowerCase();
+  const field = document.createElement('div');
+  const caption = document.createElement('label');
+  caption.htmlFor = name;
+  caption.textContent = label;
+
+  // Only the number field is submitted, preserving typed precision.
   const input = document.createElement('input');
-  Object.assign(input, {name: label.split(' ')[0].toLowerCase(), type:'number',
-    min, max, step:'any', required:true, value, title:min + ' to ' + max});
-  field.append(input);
+  Object.assign(input, {name, type:'number', min, max, step:'any', required:true, value});
+  input.setAttribute('aria-label', label + ' value');
+  const slider = document.createElement('input');
+  Object.assign(slider, {id:name, type:'range', min, max, step:max === 1 ? 0.01 : 0.5, value});
+
+  function paint() {
+    const percent = 100 * (slider.valueAsNumber - min) / (max - min);
+    slider.style.setProperty('--fill', percent + '%');
+  }
+  slider.oninput = () => {
+    input.value = max === 1 ? slider.valueAsNumber.toFixed(2) : slider.value;
+    paint();
+  };
+  input.oninput = () => {
+    if (input.validity.valid) {
+      slider.value = input.value;
+      paint();
+    }
+  };
+  paint();
+  field.append(caption, input, slider);
   find('.audio').append(field);
 }
 
@@ -24,7 +48,7 @@ form.oninput = () => {
   find('h3').textContent = find('#category').textContent = find('#length').textContent = alertBox.textContent = '';
 };
 
-async function predict(scroll) {
+async function predict() {
   const current = revision;
   const data = Object.fromEntries(new FormData(form));
   data.track_genre = data.track_genre.trim().toLowerCase();
@@ -50,7 +74,7 @@ async function predict(scroll) {
     find('h3').textContent = data.track_name;
     find('#category').textContent = genre.value;
     find('#length').textContent = data.duration;
-    if (scroll && matchMedia('(max-width: 800px)').matches) find('section').scrollIntoView();
+    if (matchMedia('(max-width: 800px)').matches) find('section').scrollIntoView();
   } catch {
     alertBox.textContent = 'Could not reach the model. Please try again.';
   } finally {
@@ -59,12 +83,11 @@ async function predict(scroll) {
 }
 form.onsubmit = event => {
   event.preventDefault();
-  predict(true);
+  predict();
 };
 fetch('/genres').then(r => r.json()).then(genres => {
   setupGenres(genres);
-  if (!revision) predict(false);
-  else button.disabled = false;
+  button.disabled = false;
 }).catch(() => alertBox.textContent = 'Could not load genres. Refresh to retry.');
 
 const genre = find('#genre');
@@ -72,7 +95,6 @@ const list = find('#genres');
 function setupGenres(genres) {
   const names = genres.map(g => g[0].toUpperCase() + g.slice(1));
   let index = -1;
-  genre.value = 'Pop';
 
   function close() {
     list.hidden = true;

@@ -21,7 +21,7 @@ input[type=number]{appearance:textfield}
 input::-webkit-inner-spin-button{appearance:none}
 .check{display:flex;gap:10px;align-items:center;margin-top:16px;width:fit-content;cursor:pointer}
 .check input{margin:0;width:18px;height:18px;accent-color:var(--green);color-scheme:light}
-button{background:var(--green);border:none;color:#031509;font-weight:500;font-size:17px;margin-top:28px;height:52px;cursor:pointer;border-radius:30px}
+button{background:var(--green);border:none;color:#031509;font-weight:500;font-size:17px;margin-top:38px;height:52px;cursor:pointer;border-radius:30px}
 button:hover{background:#39ed79}
 button:disabled{opacity:.6}
 [role=alert]:not(:empty){margin-top:10px;color:#a52626}
@@ -160,3 +160,33 @@ input:not([type=checkbox]) {
   backdrop-filter:blur(7px);
   box-shadow:inset 0 1px 0 #ffffff80;
 }
+
+/* Pair each slider with its exact numeric value. */
+.audio {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px}
+.audio>div {display:grid;grid-template-columns:1fr 54px;align-items:center}
+.audio input[type=number] {
+  margin:0;height:28px;padding:0 2px;text-align:center;
+  font-size:13px;font-weight:400;color:#095c2d;
+  border:1px solid #cee6d6;background:#effaf3;border-radius:7px;
+}
+.audio input[type=range] {
+  grid-column:1/-1;appearance:none;cursor:pointer;
+  margin:0;padding:0;height:28px;border:0;border-radius:6px;
+  background:linear-gradient(to right,#18bf56 var(--fill),#dce6df var(--fill)) center/100% 5px no-repeat;
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.audio input[type=range]::-webkit-slider-thumb {
+  appearance:none;width:16px;height:16px;background:var(--green);
+  border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #07571f55;
+}
+.audio input[type=range]::-moz-range-thumb {
+  width:12px;height:12px;background:var(--green);
+  border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #07571f55;
+}
+@media(min-width:1240px){.audio{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}}
+@media(max-width:470px){.audio{grid-template-columns:1fr;gap:8px}.audio input[type=number]{font-size:16px}}
+.audio input[type=range]:focus {outline:none}
+.audio input[type=range]:focus-visible::-webkit-slider-thumb {outline:2px solid #095c2d;outline-offset:2px}
+.audio input[type=range]:focus-visible::-moz-range-thumb {outline:2px solid #095c2d;outline-offset:2px}
+.model-note {margin:auto 0 0;padding-top:16px;text-align:center;color:#475b50;font-size:14px;line-height:1.6}
+.model-note span {color:#087a36;font-weight:500}
